@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>SaveBite — Stop Wasting, Start Feeding</title>
+  <meta name="description" content="SaveBite connects surplus food with those in need, reducing food waste and feeding communities.">
 
   <!-- Google font -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
@@ -64,8 +65,6 @@
     }
 
     /* Layout and all previous styles ... */
-    /* (All your existing CSS remains the same below this comment) */
-
     header{position:sticky;top:0;z-index:60;background:rgba(0,0,0,0.4);backdrop-filter:blur(6px);border-bottom:1px solid rgba(139,16,16,0.25)}
     .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:var(--maxw);margin:0 auto;padding:14px 28px}
     .brand{display:flex;align-items:center;gap:12px}
@@ -79,9 +78,425 @@
     .brand h1{margin:0;font-size:18px;font-weight:800;letter-spacing:-0.5px}
     .brand p{margin:0;font-size:11px;color: #ffb3b3;opacity:0.9;margin-top:2px}
 
-    /* keep rest of your CSS same as before... */
-    /* (for brevity, all unchanged CSS is omitted here, but it stays intact in your file) */
-
+    /* Desktop Navigation */
+    .desktop {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    
+    .desktop a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 14px;
+      transition: color 0.3s;
+      position: relative;
+    }
+    
+    .desktop a:hover {
+      color: #ffb3b3;
+    }
+    
+    .desktop a.cta {
+      background: var(--red-600);
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    
+    .desktop a.cta:hover {
+      background: var(--red-700);
+      color: #fff;
+    }
+    
+    /* Mobile Toggle */
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    
+    /* Side Navigation */
+    #sideNav {
+      position: fixed;
+      top: 0;
+      right: -300px;
+      width: 300px;
+      height: 100%;
+      background: var(--bg-2);
+      z-index: 70;
+      padding: 80px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: right 0.3s ease;
+      border-left: 1px solid rgba(139,16,16,0.25);
+    }
+    
+    #sideNav.active {
+      right: 0;
+    }
+    
+    #sideNav a {
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+    
+    #sideNav a:hover {
+      background: rgba(255,255,255,0.05);
+    }
+    
+    #sideNav a.cta {
+      background: var(--red-600);
+      text-align: center;
+      margin-top: 8px;
+    }
+    
+    #sideNav a.cta:hover {
+      background: var(--red-700);
+    }
+    
+    /* Hamburger */
+    #hamburger {
+      display: none;
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 80;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      padding: 8px;
+      background: rgba(0,0,0,0.5);
+      border-radius: 6px;
+    }
+    
+    #hamburger span {
+      width: 24px;
+      height: 2px;
+      background: #fff;
+      transition: all 0.3s;
+    }
+    
+    #hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+    
+    #hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    
+    #hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(7px, -6px);
+    }
+    
+    /* Main Content */
+    main {
+      position: relative;
+      z-index: 2;
+    }
+    
+    section {
+      padding: 80px 28px;
+    }
+    
+    .container {
+      max-width: var(--maxw);
+      margin: 0 auto;
+    }
+    
+    h2, h3 {
+      font-weight: 800;
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 40px;
+      letter-spacing: -0.5px;
+    }
+    
+    h3 {
+      font-size: 2rem;
+    }
+    
+    /* Hero Section */
+    .hero {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 28px;
+    }
+    
+    .hero-content {
+      max-width: 800px;
+    }
+    
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 900;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+      line-height: 1.1;
+    }
+    
+    .hero p {
+      font-size: 1.25rem;
+      max-width: 600px;
+      margin: 0 auto 40px;
+      color: #ddd;
+    }
+    
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .btn {
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: inline-block;
+      border: none;
+      font-family: inherit;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    
+    .btn-primary {
+      background: var(--red-600);
+      color: #fff;
+    }
+    
+    .btn-primary:hover {
+      background: var(--red-700);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(225,29,38,0.2);
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.05);
+      transform: translateY(-2px);
+    }
+    
+    /* Team Section */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+    
+    .team-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    
+    .team-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    
+    .team-card img {
+      width: 120px;
+      height: 120px;
+      border-radius: 999px;
+      object-fit: cover;
+      margin: 0 auto 16px;
+      border: 3px solid rgba(255,255,255,0.1);
+    }
+    
+    .team-card h4 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+    }
+    
+    .muted {
+      color: var(--muted);
+      margin: 0;
+      font-size: 0.9rem;
+    }
+    
+    /* Footer */
+    footer {
+      background: rgba(0,0,0,0.5);
+      padding: 40px 28px;
+      border-top: 1px solid rgba(139,16,16,0.25);
+    }
+    
+    .footer-inner {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      text-align: center;
+    }
+    
+    footer h4 {
+      margin: 0 0 12px;
+      font-size: 1.5rem;
+    }
+    
+    footer p {
+      margin: 0;
+      color: #aaa;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    
+    /* Glow Effects */
+    .glow-large, .glow-small {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: 1;
+    }
+    
+    .glow-large {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, var(--red-600), transparent 70%);
+      top: -250px;
+      right: -250px;
+    }
+    
+    .glow-small {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, var(--red-600), transparent 70%);
+      bottom: -150px;
+      left: -150px;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .desktop {
+        display: none;
+      }
+      
+      .mobile-toggle {
+        display: block;
+      }
+      
+      #hamburger {
+        display: flex;
+      }
+      
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero p {
+        font-size: 1.1rem;
+      }
+      
+      h2 {
+        font-size: 2rem;
+      }
+      
+      h3 {
+        font-size: 1.75rem;
+      }
+      
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .btn {
+        width: 100%;
+        max-width: 280px;
+        text-align: center;
+      }
+    }
+    
+    /* Fade-in animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s, transform 0.6s;
+    }
+    
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Team Member Profile */
+    .member-profile {
+      padding: 60px 28px;
+      text-align: center;
+    }
+    
+    .member-profile img {
+      width: 160px;
+      height: 160px;
+      border-radius: 999px;
+      object-fit: cover;
+      margin-bottom: 16px;
+    }
+    
+    .member-profile h2 {
+      margin-bottom: 8px;
+    }
+    
+    .member-profile .muted {
+      margin-bottom: 20px;
+    }
+    
+    .member-profile p {
+      max-width: 640px;
+      margin: 20px auto;
+      color: #ddd;
+      line-height: 1.6;
+    }
+    
+    .member-profile iframe {
+      max-width: 100%;
+      margin-top: 32px;
+    }
+    
+    .back-button {
+      margin-bottom: 20px;
+      background: none;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s;
+    }
+    
+    .back-button:hover {
+      background: rgba(255,255,255,0.05);
+    }
   </style>
 </head>
 <body>
@@ -94,14 +509,14 @@
   <div class="glow-small"></div>
 
   <!-- Hamburger for side nav -->
-  <div id="hamburger">
+  <div id="hamburger" aria-label="Toggle navigation menu">
     <span></span>
     <span></span>
     <span></span>
   </div>
 
   <!-- Slide-in side nav -->
-  <nav id="sideNav">
+  <nav id="sideNav" aria-label="Mobile navigation">
     <a href="#why">Why it Matters</a>
     <a href="#how">How it Works</a>
     <a href="#impact">Impact</a>
@@ -133,13 +548,55 @@
         <a href="#team">Team</a>
       </nav>
 
-      <button class="mobile-toggle" id="mobileToggle">Menu</button>
+      <button class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-controls="sideNav">Menu</button>
     </div>
   </header>
 
   <!-- Main content -->
   <main id="mainContent">
-    <!-- (All your sections: hero, why, how, impact, etc. remain unchanged) -->
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="fade-in">Stop Wasting, Start Feeding</h1>
+        <p class="fade-in">SaveBite connects surplus food from restaurants, events, and households with communities in need, reducing food waste and feeding lives.</p>
+        <div class="hero-buttons">
+          <a href="#get-involved" class="btn btn-primary fade-in">Join Our Mission</a>
+          <a href="#how" class="btn btn-secondary fade-in">Learn How It Works</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Section -->
+    <section id="why">
+      <div class="container">
+        <h2>Why It Matters</h2>
+        <!-- Content would go here -->
+      </div>
+    </section>
+
+    <!-- How Section -->
+    <section id="how">
+      <div class="container">
+        <h2>How It Works</h2>
+        <!-- Content would go here -->
+      </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section id="impact">
+      <div class="container">
+        <h2>Our Impact</h2>
+        <!-- Content would go here -->
+      </div>
+    </section>
+
+    <!-- Get Involved Section -->
+    <section id="get-involved">
+      <div class="container">
+        <h2>Get Involved</h2>
+        <!-- Content would go here -->
+      </div>
+    </section>
 
     <!-- Team Section -->
     <section id="team">
@@ -183,11 +640,47 @@
   </footer>
 
   <script>
-    // --- Existing scripts remain the same (fade-ins, counters, nav, etc.)
-
+    // Navigation functionality
+    const hamburger = document.getElementById('hamburger');
+    const sideNav = document.getElementById('sideNav');
+    const mobileToggle = document.getElementById('mobileToggle');
+    
+    function toggleNav() {
+      hamburger.classList.toggle('active');
+      sideNav.classList.toggle('active');
+      const isExpanded = mobileToggle.getAttribute('aria-expanded') === 'true';
+      mobileToggle.setAttribute('aria-expanded', !isExpanded);
+    }
+    
+    hamburger.addEventListener('click', toggleNav);
+    mobileToggle.addEventListener('click', toggleNav);
+    
+    // Close side nav when clicking on a link
+    sideNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        sideNav.classList.remove('active');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+    
+    // Fade-in animation on scroll
+    const fadeElements = document.querySelectorAll('.fade-in');
+    
+    const fadeInObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    
+    fadeElements.forEach(el => fadeInObserver.observe(el));
+    
     // TEAM MEMBER PAGE HANDLER
     const mainContent = document.getElementById('mainContent');
     const teamCards = document.querySelectorAll('.team-card');
+    const originalContent = mainContent.innerHTML;
 
     const teamProfiles = {
       aksh: {
@@ -195,7 +688,7 @@
         role: "Project Leader; IT Development Head",
         img: "https://randomuser.me/api/portraits/men/32.jpg",
         bio: "Aksh oversees the entire SaveBite initiative and manages all technical aspects of development, ensuring our digital infrastructure runs smoothly.",
-        video: "https://www.youtube.com/embed/ScMzIvxBSi4" // example video placeholder
+        video: "https://www.youtube.com/embed/ScMzIvxBSi4"
       },
       aaditya: {
         name: "Aadityaveer Singh Rathore",
@@ -220,29 +713,65 @@
       }
     };
 
-    teamCards.forEach(card => {
-      card.addEventListener('click', () => {
-        const id = card.dataset.member;
-        const member = teamProfiles[id];
-        if (!member) return;
+    function showTeamMember(id) {
+      const member = teamProfiles[id];
+      if (!member) return;
 
-        // Replace main content with member profile
-        mainContent.innerHTML = `
-          <section class="container" style="padding:60px 28px;text-align:center;">
-            <button onclick="location.reload()" style="margin-bottom:20px;background:none;border:1px solid rgba(255,255,255,0.3);color:#fff;padding:8px 16px;border-radius:8px;cursor:pointer;">← Back</button>
-            <img src="${member.img}" alt="${member.name}" style="width:160px;height:160px;border-radius:999px;object-fit:cover;margin-bottom:16px;">
-            <h2>${member.name}</h2>
-            <p class="muted">${member.role}</p>
-            <p style="max-width:640px;margin:20px auto;color:#ddd">${member.bio}</p>
-            <div style="margin-top:32px;">
-              <iframe width="560" height="315" src="${member.video}" title="${member.name} video" frameborder="0" allowfullscreen></iframe>
-            </div>
-          </section>
-        `;
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      // Replace main content with member profile
+      mainContent.innerHTML = `
+        <section class="member-profile">
+          <button class="back-button" onclick="restoreMainContent()">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M15 8H1M1 8L8 15M1 8L8 1"/>
+            </svg>
+            Back to Team
+          </button>
+          <img src="${member.img}" alt="${member.name}">
+          <h2>${member.name}</h2>
+          <p class="muted">${member.role}</p>
+          <p>${member.bio}</p>
+          <div>
+            <iframe width="560" height="315" src="${member.video}" title="${member.name} video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        </section>
+      `;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      
+      // Update browser history
+      history.pushState({ teamMember: id }, '', `#team-${id}`);
+    }
+
+    function restoreMainContent() {
+      mainContent.innerHTML = originalContent;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      
+      // Reattach event listeners to team cards
+      document.querySelectorAll('.team-card').forEach(card => {
+        card.addEventListener('click', handleTeamCardClick);
       });
+      
+      // Update browser history
+      history.pushState({}, '', window.location.pathname + window.location.search);
+    }
+
+    function handleTeamCardClick() {
+      const id = this.dataset.member;
+      showTeamMember(id);
+    }
+
+    // Attach event listeners to team cards
+    teamCards.forEach(card => {
+      card.addEventListener('click', handleTeamCardClick);
+    });
+
+    // Handle browser back/forward navigation
+    window.addEventListener('popstate', (event) => {
+      if (event.state && event.state.teamMember) {
+        showTeamMember(event.state.teamMember);
+      } else {
+        restoreMainContent();
+      }
     });
   </script>
 </body>
 </html>
-
